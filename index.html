@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Suite — ClipVault, VoxScribe AI &amp; FluxConvert</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: rgba(14, 22, 40, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --coral: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(139, 92, 246, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(249, 115, 22, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 24px 80px; }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(10, 16, 30, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 58px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-icons { display: flex; }
+    .brand-icons img { width: 26px; height: 26px; border-radius: 7px; border: 2px solid #050811; margin-left: -6px; }
+    .brand-icons img:first-child { margin-left: 0; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    /* Hero */
+    .hero { text-align: center; max-width: 820px; margin: 0 auto 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 99px;
+      background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; font-size: 12.5px; font-weight: 700; margin-bottom: 20px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .grad { background: linear-gradient(90deg, #34d399, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { font-size: 17.5px; color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
+    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; color: #cbd5e1; font-size: 13px; font-weight: 600; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; border: none; border-radius: 12px; padding: 13px 24px;
+      font-weight: 800; font-size: 14.5px; cursor: pointer; transition: transform 0.12s, filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn.bundle { background: linear-gradient(135deg, #10b981, #06b6d4); color: #022c22; box-shadow: 0 12px 30px rgba(16, 185, 129, 0.28); }
+    .btn.outline { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
+    .btn.sm { padding: 10px 16px; font-size: 13px; border-radius: 10px; }
+
+    /* Featured Bundle Banner */
+    .bundle-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(14,22,40,0.96) 55%, rgba(139,92,246,0.16));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      margin-bottom: 44px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 820px) { .bundle-card { grid-template-columns: 1fr; } }
+    .save-badge {
+      display: inline-block; padding: 4px 11px; border-radius: 99px;
+      background: #10b981; color: #022c22; font-size: 11.5px; font-weight: 800; margin-bottom: 10px;
+    }
+    .bundle-card h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .bundle-card p { color: #cbd5e1; margin-bottom: 16px; font-size: 14.5px; }
+    .bundle-includes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .b-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 10px; background: rgba(5,8,17,0.65); border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; }
+    .b-chip img { width: 20px; height: 20px; border-radius: 5px; }
+    .bundle-price-box {
+      text-align: center;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(5,8,17,0.6);
+      border: 1px solid var(--border);
+    }
+    .strike { color: var(--muted); text-decoration: line-through; font-size: 16px; }
+    .big-price { font-size: 46px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin: 4px 0 6px; }
+    .price-note { color: #6ee7b7; font-size: 12.5px; font-weight: 700; margin-bottom: 14px; }
+
+    /* Product Cards Grid */
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-bottom: 64px; }
+    .p-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .p-card.cv { border-top: 3px solid var(--emerald); }
+    .p-card.vx { border-top: 3px solid var(--violet); }
+    .p-card.fx { border-top: 3px solid var(--coral); }
+    .p-head { display: flex; align-items: center; gap: 14px; }
+    .p-head img { width: 54px; height: 54px; border-radius: 13px; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+    .p-head h3 { font-size: 19px; font-weight: 800; }
+    .p-head span { font-size: 12px; color: var(--muted); }
+    .p-desc { font-size: 13.5px; color: #cbd5e1; }
+    .p-list { list-style: none; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .p-list li { font-size: 13px; color: #e2e8f0; }
+    .p-list li::before { content: "✓ "; color: #34d399; font-weight: 800; }
+    .p-price-row { display: flex; align-items: baseline; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); }
+    .p-price { font-size: 28px; font-weight: 900; }
+    .p-once { font-size: 12px; color: var(--muted); }
+    .p-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* FAQ */
+    .faq-section { max-width: 820px; margin: 0 auto 40px; }
+    .faq-section h2 { text-align: center; font-size: 24px; margin-bottom: 20px; }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+    details p { color: var(--muted); margin-top: 8px; font-size: 13.5px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 12.5px; padding-top: 24px; border-top: 1px solid var(--border); }
+    footer a { color: #6ee7b7; text-decoration: none; }
+
+    /* Info Modal for unlinked placeholder buttons */
+    .modal { position: fixed; inset: 0; background: rgba(2,6,23,0.8); backdrop-filter: blur(5px); display: none; place-items: center; padding: 20px; z-index: 99; }
+    .modal.open { display: grid; }
+    .modal-box { max-width: 460px; width: 100%; background: #0e1628; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .modal-box h3 { margin-bottom: 10px; }
+    .modal-box p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 16px; }
+    .modal-box code { background: #050811; padding: 2px 6px; border-radius: 5px; color: #6ee7b7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-icons">
+          <img src="icons/clipvault.png" alt="ClipVault" />
+          <img src="icons/voxscribe.png" alt="VoxScribe AI" />
+          <img src="icons/fluxconvert.png" alt="FluxConvert" />
+        </div>
+        <span id="navBrand">Creator Suite</span>
+      </div>
+      <div class="nav-right">
+        <a href="#products" class="btn outline sm" data-i18n="navApps">Uygulamalar</a>
+        <a href="#bundle" class="btn bundle sm" data-i18n="navBundle">3'lü Paket ($49)</a>
+        <button id="langBtn" class="lang-btn">🇬🇧 EN</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow" data-i18n="eyebrow">⚡ %100 Yerel İşleme • Abonelik Yok • Ömür Boyu Tek Ödeme</div>
+      <h1 data-i18n-html="heroTitle">İçerik Üreticileri İçin <span class="grad">3 Güçlü Masaüstü Stüdyosu</span></h1>
+      <p class="lead" data-i18n="heroLead">Reklamlı sitelere, bulut bekleme sıralarına ve aylık aboneliklere veda edin. Videoyu yakalayın, yerel yapay zekayla metne dökün ve her formata saniyeler içinde dönüştürün.</p>
+      <div class="trust-row">
+        <span data-i18n="trust1">🔒 Sıfır Bulut Yüklemesi</span>
+        <span data-i18n="trust2">⚡ Sınırsız Dosya Boyutu</span>
+        <span data-i18n="trust3">🔑 Anında Lisans Anahtarı</span>
+        <span data-i18n="trust4">🪟 Windows Kurulum Hazır</span>
+      </div>
+      <div class="cta-row">
+        <a href="#bundle" class="btn bundle" data-i18n="heroCta1">3'lü Paketi İncele — $49</a>
+        <a href="#products" class="btn outline" data-i18n="heroCta2">Tek Tek Uygulamalar</a>
+      </div>
+    </section>
+
+    <!-- All-Access Bundle -->
+    <section id="bundle" class="bundle-card">
+      <div>
+        <span class="save-badge" data-i18n="saveBadge">EN ÇOK TERCİH EDİLEN • $28 İNDİRİM</span>
+        <h2 data-i18n="bundleTitle">All-Access Creator Suite Bundle</h2>
+        <p data-i18n="bundleDesc">Üç profesyonel masaüstü uygulamasının ömür boyu Pro lisanslarını tek bir paketle alın. Tüm yeni güncellemeler dahil, gizli aylık ücret yok.</p>
+        <div class="bundle-includes">
+          <span class="b-chip"><img src="icons/clipvault.png" alt="" /> ClipVault Studio ($29)</span>
+          <span class="b-chip"><img src="icons/voxscribe.png" alt="" /> VoxScribe AI ($29)</span>
+          <span class="b-chip"><img src="icons/fluxconvert.png" alt="" /> FluxConvert Studio ($19)</span>
+        </div>
+      </div>
+      <div class="bundle-price-box">
+        <div class="strike">$77</div>
+        <div class="big-price">$49</div>
+        <div class="price-note" data-i18n="oneTimeAll">Tek Seferlik • 3 Pro Lisans Dahil</div>
+        <a id="buyBundleBtn" href="#polar-bundle-49" class="btn bundle" style="width:100%" data-i18n="buyBundle">Hemen Paketi Al</a>
+      </div>
+    </section>
+
+    <!-- Individual Products -->
+    <section id="products" class="products">
+      <article class="p-card cv">
+        <div class="p-head">
+          <img src="icons/clipvault.png" alt="ClipVault Studio" />
+          <div>
+            <h3>ClipVault Studio</h3>
+            <span data-i18n="cvSub">Akıllı Medya Yakalama &amp; Klip Stüdyosu</span>
+          </div>
+        </div>
+        <p class="p-desc" data-i18n="cvDesc">İzlediğiniz herhangi bir videoyu tarayıcı rozetiyle veya Ctrl+Shift+D kısayoluyla yakalayın, indirmeden aralık kesin ve editör uyumlu H.264 MP4 olarak kaydedin.</p>
+        <ul class="p-list">
+          <li data-i18n="cvF1">4K / 1080p AI &amp; Editör uyumlu MP4 (H.264 + AAC)</li>
+          <li data-i18n="cvF2">İndirmeden zaman aralığı kesme (00:45 – 01:15)</li>
+          <li data-i18n="cvF3">Akıllı Tek Tık Modu + Tarayıcı Eklentisi dahil</li>
+          <li data-i18n="cvF4">MP3 320 kbps, WAV ve .SRT altyazı desteği</li>
+        </ul>
+        <div class="p-price-row">
+          <span class="p-price">$29</span>
+          <span class="p-once" data-i18n="lifetimeOnce">Ömür Boyu Tek Ödeme</span>
+        </div>
+        <div class="p-actions">
+          <a id="trialCvBtn" href="#download-clipvault-trial" class="btn outline sm" data-i18n="freeTrial">Ücretsiz İndir</a>
+          <a id="buyCvBtn" href="#polar-clipvault-29" class="btn bundle sm" data-i18n="buyPro">Pro Satın Al</a>
+        </div>
+      </article>
+
+      <article class="p-card vx">
+        <div class="p-head">
+          <img src="icons/voxscribe.png" alt="VoxScribe AI" />
+          <div>
+            <h3>VoxScribe AI</h3>
+            <span data-i18n="vxSub">Çevrimdışı AI Altyazı &amp; Deşifre Stüdyosu</span>
+          </div>
+        </div>
+        <p class="p-desc" data-i18n="vxDesc">Gizli toplantılarınızı, podcast'lerinizi ve Reels videolarınızı internet ve API maliyeti olmadan bilgisayarınızda yüksek doğrulukla metne ve altyazıya dönüştürün.</p>
+        <ul class="p-list">
+          <li data-i18n="vxF1">Yerel faster-whisper AI motoru (Türkçe &amp; 90+ dil)</li>
+          <li data-i18n="vxF2">Standart .SRT + Reels/Shorts kısa altyazı üretimi</li>
+          <li data-i18n="vxF3">Zaman damgalı canlı metin düzenleyici</li>
+          <li data-i18n="vxF4">Tek tıkla videoya gömülü altyazılı MP4 çıktısı</li>
+        </ul>
+        <div class="p-price-row">
+          <span class="p-price">$29</span>
+          <span class="p-once" data-i18n="lifetimeOnce">Ömür Boyu Tek Ödeme</span>
+        </div>
+        <div class="p-actions">
+          <a id="trialVxBtn" href="#download-voxscribe-trial" class="btn outline sm" data-i18n="freeTrial">Ücretsiz İndir</a>
+          <a id="buyVxBtn" href="#polar-voxscribe-29" class="btn bundle sm" data-i18n="buyPro">Pro Satın Al</a>
+        </div>
+      </article>
+
+      <article class="p-card fx">
+        <div class="p-head">
+          <img src="icons/fluxconvert.png" alt="FluxConvert Studio" />
+          <div>
+            <h3>FluxConvert Studio</h3>
+            <span data-i18n="fxSub">Evrensel Sürükle-Bırak Dönüştürücü</span>
+          </div>
+        </div>
+        <p class="p-desc" data-i18n="fxDesc">Video, ses, iPhone HEIC fotoğrafları ve PDF'leri saniyeler içinde sıkıştırın ve dönüştürün. Yatay videoları tek tıkla 9:16 Reels formatına uyarlayın.</p>
+        <ul class="p-list">
+          <li data-i18n="fxF1">Akıllı WhatsApp / Discord video boyut küçültücü</li>
+          <li data-i18n="fxF2">Yatay videodan bulanık arka planlı 9:16 Reels</li>
+          <li data-i18n="fxF3">Podcast/YouTube ses dengeleme (-14 LUFS)</li>
+          <li data-i18n="fxF4">iPhone HEIC → JPG/WebP/PNG/ICO ve PDF birleştirme</li>
+        </ul>
+        <div class="p-price-row">
+          <span class="p-price">$19</span>
+          <span class="p-once" data-i18n="lifetimeOnce">Ömür Boyu Tek Ödeme</span>
+        </div>
+        <div class="p-actions">
+          <a id="trialFxBtn" href="#download-fluxconvert-trial" class="btn outline sm" data-i18n="freeTrial">Ücretsiz İndir</a>
+          <a id="buyFxBtn" href="#polar-fluxconvert-19" class="btn bundle sm" data-i18n="buyPro">Pro Satın Al</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2 data-i18n="faqTitle">Sıkça Sorulan Sorular</h2>
+      <details>
+        <summary data-i18n="q1">Satın aldıktan sonra lisansımı nasıl etkinleştiririm?</summary>
+        <p data-i18n="a1">Ödeme tamamlandığında e-posta adresinize indirme linki ve lisans anahtarınız (örn. CVP-...) anında gönderilir. Uygulama içindeki "🔑 Lisans" butonuna tıklayıp anahtarı girerek Pro özellikleri hemen açabilirsiniz.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Aylık abonelik veya ek API ücreti var mı?</summary>
+        <p data-i18n="a2">Hayır. Tüm işlemler (video yakalama, yapay zeka deşifre, dosya dönüştürme) doğrudan sizin bilgisayarınızda gerçekleşir. Tek seferlik ödeme yaparsınız.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Dosyalarım bir sunucuya yükleniyor mu?</summary>
+        <p data-i18n="a3">Asla. Tüm medya dosyalarınız ve ses kayıtlarınız %100 cihazınızda kalır; gizli müşteri görüşmeleri ve yayınlanmamış içerikler için tam güvenlik sağlar.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p>© 2026 <span id="footerBrand">OrhanLabs Creator Suite</span> · <span data-i18n="support">Destek:</span> <a id="supportLink" href="mailto:yasliorhan26@gmail.com">yasliorhan26@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <!-- Placeholder Link Notice Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-box">
+      <h3>Satıcı Linki Henüz Bağlanmadı</h3>
+      <p>Bu buton şu an şablon modunda çalışıyor. Polar.sh veya Lemon Squeezy ödeme linkinizi <code>config.js</code> dosyasındaki <code>checkoutUrls</code> alanına yapıştırdığınızda canlı ödemeye geçer.</p>
+      <button id="closeModal" class="btn bundle sm" style="width:100%">Tamam</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const I18N = {
+      tr: {
+        navApps: "Uygulamalar", navBundle: "3'lü Paket ($49)",
+        eyebrow: "⚡ %100 Yerel İşleme • Abonelik Yok • Ömür Boyu Tek Ödeme",
+        heroTitle: 'İçerik Üreticileri İçin <span class="grad">3 Güçlü Masaüstü Stüdyosu</span>',
+        heroLead: "Reklamlı sitelere, bulut bekleme sıralarına ve aylık aboneliklere veda edin. Videoyu yakalayın, yerel yapay zekayla metne dökün ve her formata saniyeler içinde dönüştürün.",
+        trust1: "🔒 Sıfır Bulut Yüklemesi", trust2: "⚡ Sınırsız Dosya Boyutu", trust3: "🔑 Anında Lisans Anahtarı", trust4: "🪟 Windows Kurulum Hazır",
+        heroCta1: "3'lü Paketi İncele — $49", heroCta2: "Tek Tek Uygulamalar",
+        saveBadge: "EN ÇOK TERCİH EDİLEN • $28 İNDİRİM",
+        bundleTitle: "All-Access Creator Suite Bundle",
+        bundleDesc: "Üç profesyonel masaüstü uygulamasının ömür boyu Pro lisanslarını tek bir paketle alın. Tüm yeni güncellemeler dahil, gizli aylık ücret yok.",
+        oneTimeAll: "Tek Seferlik • 3 Pro Lisans Dahil", buyBundle: "Hemen Paketi Al",
+        cvSub: "Akıllı Medya Yakalama & Klip Stüdyosu",
+        cvDesc: "İzlediğiniz herhangi bir videoyu tarayıcı rozetiyle veya Ctrl+Shift+D kısayoluyla yakalayın, indirmeden aralık kesin ve editör uyumlu H.264 MP4 olarak kaydedin.",
+        cvF1: "4K / 1080p AI & Editör uyumlu MP4 (H.264 + AAC)", cvF2: "İndirmeden zaman aralığı kesme (00:45 – 01:15)",
+        cvF3: "Akıllı Tek Tık Modu + Tarayıcı Eklentisi dahil", cvF4: "MP3 320 kbps, WAV ve .SRT altyazı desteği",
+        vxSub: "Çevrimdışı AI Altyazı & Deşifre Stüdyosu",
+        vxDesc: "Gizli toplantılarınızı, podcast'lerinizi ve Reels videolarınızı internet ve API maliyeti olmadan bilgisayarınızda yüksek doğrulukla metne ve altyazıya dönüştürün.",
+        vxF1: "Yerel faster-whisper AI motoru (Türkçe & 90+ dil)", vxF2: "Standart .SRT + Reels/Shorts kısa altyazı üretimi",
+        vxF3: "Zaman damgalı canlı metin düzenleyici", vxF4: "Tek tıkla videoya gömülü altyazılı MP4 çıktısı",
+        fxSub: "Evrensel Sürükle-Bırak Dönüştürücü",
+        fxDesc: "Video, ses, iPhone HEIC fotoğrafları ve PDF'leri saniyeler içinde sıkıştırın ve dönüştürün. Yatay videoları tek tıkla 9:16 Reels formatına uyarlayın.",
+        fxF1: "Akıllı WhatsApp / Discord video boyut küçültücü", fxF2: "Yatay videodan bulanık arka planlı 9:16 Reels",
+        fxF3: "Podcast/YouTube ses dengeleme (-14 LUFS)", fxF4: "iPhone HEIC → JPG/WebP/PNG/ICO ve PDF birleştirme",
+        lifetimeOnce: "Ömür Boyu Tek Ödeme", freeTrial: "Ücretsiz İndir", buyPro: "Pro Satın Al",
+        faqTitle: "Sıkça Sorulan Sorular",
+        q1: "Satın aldıktan sonra lisansımı nasıl etkinleştiririm?",
+        a1: "Ödeme tamamlandığında e-posta adresinize indirme linki ve lisans anahtarınız (örn. CVP-...) anında gönderilir. Uygulama içindeki \"🔑 Lisans\" butonuna tıklayıp anahtarı girerek Pro özellikleri hemen açabilirsiniz.",
+        q2: "Aylık abonelik veya ek API ücreti var mı?",
+        a2: "Hayır. Tüm işlemler (video yakalama, yapay zeka deşifre, dosya dönüştürme) doğrudan sizin bilgisayarınızda gerçekleşir. Tek seferlik ödeme yaparsınız.",
+        q3: "Dosyalarım bir sunucuya yükleniyor mu?",
+        a3: "Asla. Tüm medya dosyalarınız ve ses kayıtlarınız %100 cihazınızda kalır; gizli müşteri görüşmeleri ve yayınlanmamış içerikler için tam güvenlik sağlar.",
+        support: "Destek:",
+      },
+      en: {
+        navApps: "Apps", navBundle: "3-App Bundle ($49)",
+        eyebrow: "⚡ 100% Local Processing • No Subscriptions • Lifetime Access",
+        heroTitle: '3 Essential Desktop Studios for <span class="grad">Modern Creators</span>',
+        heroLead: "Ditch ad-filled websites, upload queues, and monthly fees. Capture editor-ready video, transcribe locally with AI, and convert any format in seconds.",
+        trust1: "🔒 Zero Cloud Uploads", trust2: "⚡ No File Size Limits", trust3: "🔑 Instant License Keys", trust4: "🪟 Ready for Windows",
+        heroCta1: "Get All 3 Apps — $49", heroCta2: "Explore Individual Apps",
+        saveBadge: "BEST VALUE • SAVE $28",
+        bundleTitle: "All-Access Creator Suite Bundle",
+        bundleDesc: "Unlock lifetime Pro licenses for all three studio desktop apps in one bundle. Free updates included, zero recurring subscriptions.",
+        oneTimeAll: "One-Time Payment • 3 Pro Licenses", buyBundle: "Get Full Bundle",
+        cvSub: "Smart Media Capture & Clipping Studio",
+        cvDesc: "Capture any video with the floating browser badge or Ctrl+Shift+D, trim exact timestamps before downloading, and export universal H.264 MP4s.",
+        cvF1: "4K / 1080p AI & Editor-ready MP4 (H.264 + AAC)", cvF2: "Pre-download timestamp trimming (00:45 – 01:15)",
+        cvF3: "Smart 1-Click Mode + Browser Companion included", cvF4: "320 kbps MP3, lossless WAV & .SRT subtitles",
+        vxSub: "Offline AI Transcription & Subtitle Studio",
+        vxDesc: "Turn podcasts, private meetings, and Reels into clean text and synced subtitles locally on your PC—zero cloud uploads, zero API costs.",
+        vxF1: "Local faster-whisper AI engine (90+ languages)", vxF2: "Standard .SRT + punchy Reels/Shorts captions",
+        vxF3: "Interactive timestamped transcript editor", vxF4: "One-click burned-in MP4 subtitle export",
+        fxSub: "Universal Drag-and-Drop Converter",
+        fxDesc: "Compress and convert videos, audio, iPhone HEIC photos, and PDFs in seconds. Turn horizontal videos into 9:16 Reels with blurred fill.",
+        fxF1: "Smart WhatsApp / Discord video compressor", fxF2: "Horizontal-to-9:16 Reels converter",
+        fxF3: "Podcast/YouTube loudness leveling (-14 LUFS)", fxF4: "iPhone HEIC → JPG/WebP/PNG/ICO & PDF merge",
+        lifetimeOnce: "One-Time Lifetime License", freeTrial: "Download Trial", buyPro: "Buy Pro",
+        faqTitle: "Frequently Asked Questions",
+        q1: "How do I activate my license after purchase?",
+        a1: "Right after checkout you receive your installer ZIP and instant license key (e.g. CVP-...). Open the app's License modal, paste your email and key, and Pro unlocks immediately.",
+        q2: "Are there any recurring fees or API costs?",
+        a2: "No. Everything runs locally on your own hardware. You pay once and own it for life.",
+        q3: "Are my private videos or recordings uploaded anywhere?",
+        a3: "Never. Your files stay 100% on your computer for complete privacy and NDA safety.",
+        support: "Support:",
+      },
+    };
+
+    let lang = "tr";
+    function applyLang() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById("langBtn").textContent = lang === "tr" ? "🇬🇧 EN" : "🇹🇷 TR";
+    }
+    document.getElementById("langBtn").onclick = () => { lang = lang === "tr" ? "en" : "tr"; applyLang(); };
+
+    // Wire config.js links
+    const cfg = window.STORE_CONFIG || {};
+    if (cfg.brandName) {
+      document.getElementById("navBrand").textContent = cfg.brandName;
+      document.getElementById("footerBrand").textContent = cfg.brandName;
+    }
+    if (cfg.supportEmail) {
+      const sl = document.getElementById("supportLink");
+      sl.textContent = cfg.supportEmail;
+      sl.href = "mailto:" + cfg.supportEmail;
+    }
+    const map = [
+      ["buyBundleBtn", cfg.checkoutUrls?.bundle49],
+      ["buyCvBtn", cfg.checkoutUrls?.clipvault29],
+      ["buyVxBtn", cfg.checkoutUrls?.voxscribe29],
+      ["buyFxBtn", cfg.checkoutUrls?.fluxconvert19],
+      ["trialCvBtn", cfg.freeDownloadUrls?.clipvault],
+      ["trialVxBtn", cfg.freeDownloadUrls?.voxscribe],
+      ["trialFxBtn", cfg.freeDownloadUrls?.fluxconvert],
+    ];
+    map.forEach(([id, url]) => {
+      const el = document.getElementById(id);
+      if (!el || !url) return;
+      el.href = url;
+      if (url.startsWith("#")) {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          document.getElementById("infoModal").classList.add("open");
+        });
+      } else {
+        el.target = "_blank";
+        el.rel = "noopener";
+      }
+    });
+    document.getElementById("closeModal").onclick = () => document.getElementById("infoModal").classList.remove("open");
+    applyLang();
+  </script>
+</body>
+</html>
