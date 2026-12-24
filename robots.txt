@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orhany23.github.io/creator-suite/sitemap.xml

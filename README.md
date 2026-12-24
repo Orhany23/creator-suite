@@ -42,3 +42,10 @@ Get-FileHash .\ClipVault_Studio_Windows_v2.0.zip -Algorithm SHA256
 - **SmartScreen notice:** Because standalone indie builds are not EV code-signed, Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway** (TR: **Ek bilgi → Yine de çalıştır**). You can verify archive integrity with the SHA-256 digests above.
 - **License activation:** After purchase, copy your license key (`CVP-...`, `VXS-...`, or `FLX-...`), click the top-right **License** button inside the app, enter your email and key, and Pro unlocks immediately.
 - **Updates & Billing:** Checkout, receipts, and global taxes are handled by Polar.sh (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
+
+## Storefront Metadata & Standalone Policies
+
+- **Update-check manifest:** [`version.json`](version.json) (static JSON listing suite version, exact byte sizes, SHA-256 digests, download URLs, and TR/EN notes)
+- **Standalone legal pages:** [Refund Policy (`refund.html`)](https://orhany23.github.io/creator-suite/refund.html) · [Terms of Use (`terms.html`)](https://orhany23.github.io/creator-suite/terms.html) · [Privacy Policy (`privacy.html`)](https://orhany23.github.io/creator-suite/privacy.html)
+- **SEO & routing:** [`robots.txt`](robots.txt), [`sitemap.xml`](sitemap.xml), and custom bilingual [`404.html`](404.html)
+
