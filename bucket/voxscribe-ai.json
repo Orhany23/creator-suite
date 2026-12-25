@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "description": "100% offline AI transcription and dynamic burned-in subtitle studio powered by local faster-whisper (Turkish and 90+ languages).",
+  "homepage": "https://orhany23.github.io/creator-suite/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://orhany23.github.io/creator-suite/terms.html"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/VoxScribe_AI_Windows_v1.0.zip",
+      "hash": "cfbc034851c4110c13936b699c20b2b13d24fc167d94531e735ff3b74a4ab178"
+    }
+  },
+  "extract_dir": "VoxScribeAI",
+  "bin": [
+    [
+      "VoxScribeAI.exe",
+      "voxscribe"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "VoxScribeAI.exe",
+      "VoxScribe AI"
+    ]
+  ],
+  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Lifetime Pro license key prefix: VXS-..."
+}
