@@ -52,4 +52,14 @@ window.STORE_CONFIG = {
     voxscribe: "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/VoxScribe_AI_Windows_v1.0.zip",
     fluxconvert: "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/FluxConvert_Studio_Windows_v1.0.zip",
   },
+
+  // Additional marketplace & package-manager channels
+  marketplaceUrls: {
+    gumroad: {},
+    paddle: {},
+    microsoftStore: {},
+    chromeWebStore: "",
+    edgeAddons: "",
+    scoopBucket: "https://github.com/Orhany23/creator-suite",
+  },
 };

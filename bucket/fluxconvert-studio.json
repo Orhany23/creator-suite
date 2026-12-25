@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "description": "100% offline drag-and-drop media, image, HEIC, 9:16 blurred-fill Reels, -14 LUFS audio, and PDF converter for Windows.",
+  "homepage": "https://orhany23.github.io/creator-suite/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://orhany23.github.io/creator-suite/terms.html"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/FluxConvert_Studio_Windows_v1.0.zip",
+      "hash": "051efa01f38281404f167979e9cb250817ecf4583656c4b3014b3afe03c97134"
+    }
+  },
+  "extract_dir": "FluxConvertStudio",
+  "bin": [
+    [
+      "FluxConvertStudio.exe",
+      "fluxconvert"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "FluxConvertStudio.exe",
+      "FluxConvert Studio"
+    ]
+  ],
+  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Lifetime Pro license key prefix: FLX-..."
+}

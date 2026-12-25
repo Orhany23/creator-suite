@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.9.0.schema.json
+PackageIdentifier: OrhanLabs.ClipVaultStudio
+PackageVersion: 2.0.0
+PackageLocale: en-US
+Publisher: OrhanLabs
+PublisherUrl: https://orhany23.github.io/creator-suite/
+PublisherSupportUrl: https://github.com/Orhany23/creator-suite/issues
+PackageName: ClipVault Studio
+PackageUrl: https://orhany23.github.io/creator-suite/
+License: Proprietary
+LicenseUrl: https://orhany23.github.io/creator-suite/terms.html
+PrivacyUrl: https://orhany23.github.io/creator-suite/privacy.html
+Copyright: Copyright (c) 2026 OrhanLabs
+ShortDescription: "Clip authorized media sources and direct streams into editor-ready H.264 MP4s locally."
+Description: "Clip your own media sources, direct streams, and royalty-free/authorized footage via the browser badge or Ctrl+Shift+D, trim pre-download, and export editor-ready H.264 MP4s, 320 kbps MP3, WAV, or .SRT locally on Windows (no DRM/paywall bypass)."
+ReleaseNotes: "Portable Windows 64-bit ZIP (v2.0). Lifetime Pro license key prefix: CVP-..."
+ReleaseNotesUrl: https://github.com/Orhany23/creator-suite/releases/tag/v1.0.0
+Tags:
+  - video
+  - clipping
+  - h264
+  - mp4
+  - media
+  - offline
+  - creator
+ManifestType: defaultLocale
+ManifestVersion: 1.9.0

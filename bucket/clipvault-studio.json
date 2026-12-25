@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "description": "Clip your own media sources, direct streams, and royalty-free/authorized footage into editor-ready H.264 MP4s (no DRM/paywall bypass).",
+  "homepage": "https://orhany23.github.io/creator-suite/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://orhany23.github.io/creator-suite/terms.html"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/ClipVault_Studio_Windows_v2.0.zip",
+      "hash": "35209d13b2d667632509e8d0d1957d64b039a28f848fb23a4e4f0a07f6ee9eeb"
+    }
+  },
+  "extract_dir": "ClipVaultStudio",
+  "bin": [
+    [
+      "ClipVaultStudio.exe",
+      "clipvault"
+    ]
+  ],
+  "shortcuts": [
+    [
+      "ClipVaultStudio.exe",
+      "ClipVault Studio"
+    ]
+  ],
+  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Lifetime Pro license key prefix: CVP-..."
+}
