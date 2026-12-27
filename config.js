@@ -68,6 +68,11 @@ window.STORE_CONFIG = {
       voxscribe29: "https://buy.polar.sh/polar_cl_NhRUyaINCJqGgiqVhHgXh0UPDNtg8UGe25S012694Cf",
       fluxconvert19: "https://buy.polar.sh/polar_cl_XvN7ka2uBgQ60dgoCzwcVSdrS6k13ALBGUk4v3w1O90",
     },
+    itchIo: {
+      clipvault29: "https://orhany23.itch.io/clipvault-studio-smart-media-clipping-editor-ready-h264-mp4-studio",
+      voxscribe29: "https://orhany23.itch.io/voxscribe-ai-offline-ai-subtitles-transcription-studio",
+      fluxconvert19: "https://orhany23.itch.io/fluxconvert-studio-offline-video-916-reels-heic-pdf-converter",
+    },
     paddle: {},
     microsoftStore: {},
     chromeWebStore: "",
