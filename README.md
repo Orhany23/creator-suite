@@ -11,15 +11,15 @@ Live storefront: https://orhany23.github.io/creator-suite/
 
 Support: yasliorhan26@gmail.com
 
-## Downloads & SHA-256 Checksums (`v1.0.0`)
+## Downloads & SHA-256 Checksums (`v1.1.0`)
 
-Release page: [GitHub Releases v1.0.0](https://github.com/Orhany23/creator-suite/releases/tag/v1.0.0)
+Release page: [GitHub Releases v1.1.0](https://github.com/Orhany23/creator-suite/releases/tag/v1.1.0) (previous release [`v1.0.0`](https://github.com/Orhany23/creator-suite/releases/tag/v1.0.0) remains available)
 
 | App | Version | Asset | Size | SHA-256 |
 | --- | --- | --- | --- | --- |
-| ClipVault Studio | `v2.0` | [`ClipVault_Studio_Windows_v2.0.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/ClipVault_Studio_Windows_v2.0.zip) | `34.8 MB` | `35209d13b2d667632509e8d0d1957d64b039a28f848fb23a4e4f0a07f6ee9eeb` |
-| VoxScribe AI | `v1.0` | [`VoxScribe_AI_Windows_v1.0.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/VoxScribe_AI_Windows_v1.0.zip) | `117.7 MB` | `cfbc034851c4110c13936b699c20b2b13d24fc167d94531e735ff3b74a4ab178` |
-| FluxConvert Studio | `v1.0` | [`FluxConvert_Studio_Windows_v1.0.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/FluxConvert_Studio_Windows_v1.0.zip) | `29.6 MB` | `051efa01f38281404f167979e9cb250817ecf4583656c4b3014b3afe03c97134` |
+| ClipVault Studio | `v2.1` | [`ClipVault_Studio_Windows_v2.1.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/ClipVault_Studio_Windows_v2.1.zip) | `37.4 MB` | `49c9767a3ca0f1954dc07d4a057b254c21053ddff50f641800703d06e431dc10` |
+| VoxScribe AI | `v1.1` | [`VoxScribe_AI_Windows_v1.1.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/VoxScribe_AI_Windows_v1.1.zip) | `122.5 MB` | `79cb55d81baccb899ad5612510c0cebb10fa00abe4b8cb31001af092f97feabd` |
+| FluxConvert Studio | `v1.1` | [`FluxConvert_Studio_Windows_v1.1.zip`](https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/FluxConvert_Studio_Windows_v1.1.zip) | `32.1 MB` | `4a35b7963c208ace5e10909272689f51140dc68f31788751edb9b036945de4dc` |
 
 Verify downloaded archives against [`SHA256SUMS.txt`](SHA256SUMS.txt):
 
@@ -28,7 +28,7 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 ```powershell
-Get-FileHash .\ClipVault_Studio_Windows_v2.0.zip -Algorithm SHA256
+Get-FileHash .\ClipVault_Studio_Windows_v2.1.zip -Algorithm SHA256
 ```
 
 ## Scoop Bucket (Windows)
@@ -47,7 +47,7 @@ scoop install orhanlabs/clipvault-studio orhanlabs/voxscribe-ai orhanlabs/fluxco
 ## Windows SmartScreen & License Activation
 
 - **SmartScreen notice:** Because standalone indie builds are not EV code-signed, Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway** (TR: **Ek bilgi → Yine de çalıştır**). You can verify archive integrity with the SHA-256 digests above.
-- **License activation:** After purchase, copy your license key (`CVP-...`, `VXS-...`, or `FLX-...`), click the top-right **License** button inside the app, enter your email and key, and Pro unlocks immediately.
+- **License activation:** After purchase, paste your **Gumroad license key** (`XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX` — works for both single-app and `$49` Bundle purchases) or your **Polar key** (`CVP-...`, `VXS-...`, or `FLX-...`) via the top-right **License** button with your email. Verified once online and sealed for offline startup.
 - **Authorized use:** ClipVault Studio is for your own media sources, direct streams, and royalty-free/authorized footage only (no DRM/paywall bypass).
 - **Updates & Billing:** Checkout, receipts, and global taxes are handled by **Gumroad** and **Polar.sh** (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
 

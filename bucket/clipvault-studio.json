@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Clip your own media sources, direct streams, and royalty-free/authorized footage into editor-ready H.264 MP4s (no DRM/paywall bypass).",
   "homepage": "https://orhany23.github.io/creator-suite/",
   "license": {
@@ -8,8 +8,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/ClipVault_Studio_Windows_v2.0.zip",
-      "hash": "35209d13b2d667632509e8d0d1957d64b039a28f848fb23a4e4f0a07f6ee9eeb"
+      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/ClipVault_Studio_Windows_v2.1.zip",
+      "hash": "49c9767a3ca0f1954dc07d4a057b254c21053ddff50f641800703d06e431dc10"
     }
   },
   "extract_dir": "ClipVaultStudio",
@@ -25,5 +25,5 @@
       "ClipVault Studio"
     ]
   ],
-  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Lifetime Pro license key prefix: CVP-..."
+  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Accepts Gumroad (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX) or Polar (CVP-...) license keys."
 }

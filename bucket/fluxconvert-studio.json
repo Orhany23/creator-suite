@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "100% offline drag-and-drop media, image, HEIC, 9:16 blurred-fill Reels, -14 LUFS audio, and PDF converter for Windows.",
   "homepage": "https://orhany23.github.io/creator-suite/",
   "license": {
@@ -8,8 +8,8 @@
   },
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.0.0/FluxConvert_Studio_Windows_v1.0.zip",
-      "hash": "051efa01f38281404f167979e9cb250817ecf4583656c4b3014b3afe03c97134"
+      "url": "https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/FluxConvert_Studio_Windows_v1.1.zip",
+      "hash": "4a35b7963c208ace5e10909272689f51140dc68f31788751edb9b036945de4dc"
     }
   },
   "extract_dir": "FluxConvertStudio",
@@ -25,5 +25,5 @@
       "FluxConvert Studio"
     ]
   ],
-  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Lifetime Pro license key prefix: FLX-..."
+  "notes": "Windows SmartScreen may prompt on first run (unsigned portable build). Click More info -> Run anyway. Accepts Gumroad (XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX) or Polar (FLX-...) license keys."
 }
