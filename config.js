@@ -55,7 +55,12 @@ window.STORE_CONFIG = {
 
   // Additional marketplace & package-manager channels
   marketplaceUrls: {
-    gumroad: {},
+    gumroad: {
+      bundle49: "https://yasliorhan.gumroad.com/l/orhanlabs-bundle",
+      clipvault29: "https://yasliorhan.gumroad.com/l/orhanlabs-clipvault",
+      voxscribe29: "https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe",
+      fluxconvert19: "https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert",
+    },
     paddle: {},
     microsoftStore: {},
     chromeWebStore: "",
