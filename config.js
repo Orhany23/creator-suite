@@ -38,12 +38,13 @@ window.STORE_CONFIG = {
     fluxconvert: "051efa01f38281404f167979e9cb250817ecf4583656c4b3014b3afe03c97134",
   },
 
-  // Live Polar.sh checkout links
+  // Active checkout links (temporary: live Gumroad while Polar.sh human review completes)
+  activeCheckout: "gumroad",
   checkoutUrls: {
-    bundle49: "https://buy.polar.sh/polar_cl_XzWdMDnLZk0yxk1nWSndBBTXfjljnSnkc7jU10IcgY2",
-    clipvault29: "https://buy.polar.sh/polar_cl_1RSwar4SMXZ9foLTsO7UgAmJTbLN9eZ9l6NqN3nCzWV",
-    voxscribe29: "https://buy.polar.sh/polar_cl_NhRUyaINCJqGgiqVhHgXh0UPDNtg8UGe25S012694Cf",
-    fluxconvert19: "https://buy.polar.sh/polar_cl_XvN7ka2uBgQ60dgoCzwcVSdrS6k13ALBGUk4v3w1O90",
+    bundle49: "https://yasliorhan.gumroad.com/l/orhanlabs-bundle",
+    clipvault29: "https://yasliorhan.gumroad.com/l/orhanlabs-clipvault",
+    voxscribe29: "https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe",
+    fluxconvert19: "https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert",
   },
 
   // Direct Windows portable ZIP downloads hosted on GitHub Releases
@@ -60,6 +61,12 @@ window.STORE_CONFIG = {
       clipvault29: "https://yasliorhan.gumroad.com/l/orhanlabs-clipvault",
       voxscribe29: "https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe",
       fluxconvert19: "https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert",
+    },
+    polar: {
+      bundle49: "https://buy.polar.sh/polar_cl_XzWdMDnLZk0yxk1nWSndBBTXfjljnSnkc7jU10IcgY2",
+      clipvault29: "https://buy.polar.sh/polar_cl_1RSwar4SMXZ9foLTsO7UgAmJTbLN9eZ9l6NqN3nCzWV",
+      voxscribe29: "https://buy.polar.sh/polar_cl_NhRUyaINCJqGgiqVhHgXh0UPDNtg8UGe25S012694Cf",
+      fluxconvert19: "https://buy.polar.sh/polar_cl_XvN7ka2uBgQ60dgoCzwcVSdrS6k13ALBGUk4v3w1O90",
     },
     paddle: {},
     microsoftStore: {},
