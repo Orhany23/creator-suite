@@ -49,7 +49,23 @@ scoop install orhanlabs/clipvault-studio orhanlabs/voxscribe-ai orhanlabs/fluxco
 - **SmartScreen notice:** Because standalone indie builds are not EV code-signed, Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway** (TR: **Ek bilgi → Yine de çalıştır**). You can verify archive integrity with the SHA-256 digests above.
 - **License activation:** After purchase, copy your license key (`CVP-...`, `VXS-...`, or `FLX-...`), click the top-right **License** button inside the app, enter your email and key, and Pro unlocks immediately.
 - **Authorized use:** ClipVault Studio is for your own media sources, direct streams, and royalty-free/authorized footage only (no DRM/paywall bypass).
-- **Updates & Billing:** Checkout, receipts, and global taxes are handled by Polar.sh (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
+- **Updates & Billing:** Checkout, receipts, and global taxes are handled by **Gumroad** and **Polar.sh** (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
+
+## Live Storefronts & Distribution Channels
+
+- **Gumroad (Live Checkout):**
+  - All-Access Bundle (`$49`): https://yasliorhan.gumroad.com/l/orhanlabs-bundle
+  - ClipVault Studio Pro (`$29`): https://yasliorhan.gumroad.com/l/orhanlabs-clipvault
+  - VoxScribe AI Pro (`$29`): https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe
+  - FluxConvert Studio Pro (`$19`): https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert
+- **itch.io (Free Trial & External ZIP Downloads):**
+  - VoxScribe AI: https://orhany23.itch.io/voxscribe-ai-offline-ai-subtitles-transcription-studio
+  - FluxConvert Studio: https://orhany23.itch.io/fluxconvert-studio-offline-video-916-reels-heic-pdf-converter
+  - ClipVault Studio: https://orhany23.itch.io/clipvault-studio-smart-media-clipping-editor-ready-h264-mp4-studio
+- **Microsoft WinGet (Pending PR Review):**
+  - `OrhanLabs.VoxScribeAI` (`1.0.0`): https://github.com/microsoft/winget-pkgs/pull/518698
+  - `OrhanLabs.FluxConvertStudio` (`1.0.0`): https://github.com/microsoft/winget-pkgs/pull/518699
+- **Polar.sh:** Checkout links preserved in `config.js` under `marketplaceUrls.polar` (account review pending).
 
 ## Storefront Metadata, Policies & Distribution
 
