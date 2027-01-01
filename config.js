@@ -1,7 +1,7 @@
 // =====================================================================
 //  OrhanLabs Creator Suite — Storefront Configuration
 //  Hosted on GitHub Pages (main branch, .nojekyll).
-//  Checkout & licensing: Polar.sh (Merchant of Record).
+//  Checkout & licensing: Gumroad (Merchant of Record) + built-in license key verification.
 //  Windows portable .zip downloads: GitHub Releases.
 // =====================================================================
 
@@ -38,7 +38,7 @@ window.STORE_CONFIG = {
     fluxconvert: "4a35b7963c208ace5e10909272689f51140dc68f31788751edb9b036945de4dc",
   },
 
-  // Active checkout links (temporary: live Gumroad while Polar.sh human review completes)
+  // Active checkout links (Gumroad — instant automatic license key delivery)
   activeCheckout: "gumroad",
   checkoutUrls: {
     bundle49: "https://yasliorhan.gumroad.com/l/orhanlabs-bundle",
@@ -62,17 +62,12 @@ window.STORE_CONFIG = {
       voxscribe29: "https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe",
       fluxconvert19: "https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert",
     },
-    polar: {
-      bundle49: "https://buy.polar.sh/polar_cl_XzWdMDnLZk0yxk1nWSndBBTXfjljnSnkc7jU10IcgY2",
-      clipvault29: "https://buy.polar.sh/polar_cl_1RSwar4SMXZ9foLTsO7UgAmJTbLN9eZ9l6NqN3nCzWV",
-      voxscribe29: "https://buy.polar.sh/polar_cl_NhRUyaINCJqGgiqVhHgXh0UPDNtg8UGe25S012694Cf",
-      fluxconvert19: "https://buy.polar.sh/polar_cl_XvN7ka2uBgQ60dgoCzwcVSdrS6k13ALBGUk4v3w1O90",
-    },
     itchIo: {
       clipvault29: "https://orhany23.itch.io/clipvault-studio-smart-media-clipping-editor-ready-h264-mp4-studio",
       voxscribe29: "https://orhany23.itch.io/voxscribe-ai-offline-ai-subtitles-transcription-studio",
       fluxconvert19: "https://orhany23.itch.io/fluxconvert-studio-offline-video-916-reels-heic-pdf-converter",
     },
+    lemonSqueezy: {},
     paddle: {},
     microsoftStore: {},
     chromeWebStore: "",

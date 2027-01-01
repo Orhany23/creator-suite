@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrhanLabs Studio — Offline AI Transcription &amp; Media Conversion for Windows</title>
+  <meta name="description" id="metaDesc" content="100% offline AI speech-to-text transcription and universal media/image/PDF conversion desktop apps for Windows. One-time lifetime licenses, zero cloud uploads." />
+  <link rel="canonical" href="https://orhany23.github.io/creator-suite/studio/" />
+  <link rel="icon" type="image/png" href="../icons/voxscribe.png" />
+  <meta property="og:title" content="OrhanLabs Studio — Offline AI Transcription &amp; Media Conversion" />
+  <meta property="og:description" content="VoxScribe AI Pro &amp; FluxConvert Studio Pro for Windows. 100% local processing, one-time lifetime licenses, zero subscriptions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://orhany23.github.io/creator-suite/studio/" />
+  <meta property="og:image" content="https://orhany23.github.io/creator-suite/icons/voxscribe.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OrhanLabs Studio — Offline Windows Productivity Apps" />
+  <meta name="twitter:description" content="VoxScribe AI Pro ($29) &amp; FluxConvert Studio Pro ($19). Local AI subtitles, 9:16 Reels formatting, -14 LUFS loudness, HEIC &amp; PDF conversion." />
+  <meta name="twitter:image" content="https://orhany23.github.io/creator-suite/icons/voxscribe.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OrhanLabs Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10/11 64-bit",
+    "url": "https://orhany23.github.io/creator-suite/studio/",
+    "offers": [
+      {"@type":"Offer","name":"VoxScribe AI Pro","price":"29.00","priceCurrency":"USD","url":"https://yasliorhan.gumroad.com/l/orhanlabs-voxscribe","availability":"https://schema.org/InStock"},
+      {"@type":"Offer","name":"FluxConvert Studio Pro","price":"19.00","priceCurrency":"USD","url":"https://yasliorhan.gumroad.com/l/orhanlabs-fluxconvert","availability":"https://schema.org/InStock"}
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#050811;--p:rgba(14,22,40,.9);--bd:rgba(148,163,184,.18);--bh:rgba(148,163,184,.36);--tx:#f8fafc;--mu:#94a3b8;--vi:#8b5cf6;--co:#f97316;--cy:#06b6d4;--g1:#a7f3d0;--w:rgba(255,255,255,.06);--dk:rgba(5,8,17,.74)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:radial-gradient(circle at 12% 0%,rgba(139,92,246,.16),transparent 42%),radial-gradient(circle at 88% 10%,rgba(249,115,22,.12),transparent 42%),radial-gradient(circle at 50% 95%,rgba(6,182,212,.09),transparent 45%),var(--bg);color:var(--tx);font:14px/1.55 "Inter","Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+    .wrap{max-width:1120px;margin:0 auto;padding:20px 24px 64px}
+    nav,.brand,.nav-right,.p-head,.p-title-row,.info-card-head,.hash-file,.win-bar,.win-dots,.pv-tabs,.pv-row{display:flex;align-items:center}
+    nav{position:sticky;top:14px;z-index:40;justify-content:space-between;padding:12px 18px;background:rgba(8,13,26,.88);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:52px;flex-wrap:wrap;gap:12px}
+    .brand{gap:10px;font:800 16.5px inherit;letter-spacing:-.02em;color:var(--tx);text-decoration:none}
+    .brand-icons{display:flex;flex-shrink:0}.brand-icons img{width:26px;height:26px;border-radius:7px;border:2px solid var(--bg);margin-left:-6px;display:block}.brand-icons img:first-child{margin:0}
+    .nav-right,.pv-chips,.pv-tabs{gap:8px;flex-wrap:wrap}
+    .lang-btn,.copy-btn,.pv-tab,.btn{font-family:inherit;cursor:pointer;transition:.15s}
+    .lang-btn,.copy-btn,.btn.outline,.pv-tab{background:var(--w);border:1px solid var(--bd);color:var(--tx)}
+    .lang-btn,.copy-btn{border-radius:10px;font-weight:700;padding:7px 12px;font-size:12.5px}
+    .lang-btn:hover,.copy-btn:hover,.btn.outline:hover,.pv-tab:hover{background:rgba(255,255,255,.11);border-color:var(--bh)}
+    .hero{text-align:center;max-width:820px;margin:0 auto 48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(139,92,246,.15);border:1px solid rgba(167,139,250,.38);color:#ddd6fe;font-size:12.5px;font-weight:700;margin-bottom:18px}
+    h1{font-size:clamp(30px,5vw,54px);line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+    .grad{background:linear-gradient(90deg,#c4b5fd,#38bdf8,#fdba74);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lead{font-size:17px;color:var(--mu);max-width:680px;margin:0 auto 24px}
+    .trust-row,.cta-row,.footer-links,.pv-chips{display:flex;flex-wrap:wrap}
+    .trust-row,.cta-row,.footer-links,.pv-tabs{justify-content:center}
+    .trust-row{gap:10px 20px;margin-bottom:24px;color:#cbd5e1;font-size:13px;font-weight:600}.cta-row{gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:12px;padding:13px 22px;font-weight:800;font-size:14.5px;text-align:center}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,var(--vi),var(--cy));color:#f8fafc;box-shadow:0 12px 30px rgba(139,92,246,.28)}
+    .btn.warm{background:linear-gradient(135deg,var(--co),#fbbf24);color:#1c1917;box-shadow:0 12px 30px rgba(249,115,22,.22)}
+    .btn.outline{background:rgba(255,255,255,.04)}.btn.sm{padding:10px 14px;font-size:13px;border-radius:10px}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:56px}
+    .p-card,.info-card,.hash-card,.pv-shell,details{background:var(--p);border:1px solid var(--bd)}
+    .p-card{border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:.16s}
+    .p-card:hover{transform:translateY(-2px);border-color:var(--bh);box-shadow:0 18px 42px rgba(0,0,0,.4)}
+    .vx{border-top:3px solid var(--vi)}.fx{border-top:3px solid var(--co)}
+    .p-head{gap:14px;min-width:0}.p-head img{width:58px;height:58px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.45);flex-shrink:0;display:block}
+    .p-title-wrap{min-width:0}.p-title-row{gap:8px;flex-wrap:wrap}.p-head h2{font-size:21px;font-weight:800}
+    .meta-pill,.warn-pill,.chip{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;border:1px solid var(--bd);background:var(--w);color:#cbd5e1}
+    .vx .meta-pill,.vi-pill{background:rgba(139,92,246,.16);border-color:rgba(167,139,250,.4);color:#ddd6fe}
+    .fx .meta-pill,.co-pill{background:rgba(249,115,22,.16);border-color:rgba(251,146,60,.4);color:#fed7aa}
+    .warn-pill{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.35);color:#fcd34d}
+    .p-sub{font-size:12.5px;color:var(--mu);display:block;margin-top:2px}
+    .p-desc,.info-card p,details p{font-size:14px;color:#cbd5e1}
+    .p-list,.req-list,.hash-list,footer,.pv-body{display:flex;flex-direction:column}
+    .p-list,.req-list{list-style:none}.p-list{gap:8px;flex:1}.p-list li{font-size:13.5px;color:#e2e8f0}.p-list li::before{content:"✓ ";color:#34d399;font-weight:800}
+    .p-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--bd)}
+    .p-price{font-size:32px;font-weight:900}.p-once{font-size:12px;color:var(--mu)}.p-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 22px}.section-head h2,.faq-section h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.02em;margin-bottom:6px}.section-head p{color:var(--mu)}
+    .pv-section,.req-section{margin-bottom:56px}.pv-tabs{margin-bottom:16px}
+    .pv-tab{padding:8px 15px;border-radius:10px;font-size:13px;font-weight:700;color:#cbd5e1}
+    .pv-tab[aria-selected="true"][data-pv="vx"]{background:rgba(139,92,246,.2);border-color:rgba(167,139,250,.55);color:#ddd6fe}
+    .pv-tab[aria-selected="true"][data-pv="fx"]{background:rgba(249,115,22,.18);border-color:rgba(251,146,60,.55);color:#fed7aa}
+    .pv-shell{border-radius:18px;overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.45)}.pv-panel[hidden]{display:none}
+    .win-bar{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 16px;background:rgba(5,8,17,.88);border-bottom:1px solid var(--bd)}
+    .win-dots{gap:6px;font-size:12.5px;font-weight:800}.win-dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .pv-body{padding:20px;gap:14px;min-width:0}.pv-box,.hash-row{background:var(--dk);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;min-width:0}
+    .pv-row{justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}
+    .pv-track{height:10px;border-radius:99px;background:rgba(148,163,184,.18);position:relative;margin:10px 0 4px;overflow:hidden}.pv-fill{position:absolute;inset:0 auto 0 0;border-radius:99px}
+    .pv-line{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:9px;background:var(--w);font-size:12.5px}.pv-ts{font:700 11.5px ui-monospace,monospace;color:#c4b5fd}
+    .muted-note,.hash-head p,.hash-cmd{font-size:12px;color:var(--mu)}
+    .req-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}.info-card,.hash-card{border-radius:16px;padding:22px;min-width:0}
+    .info-card-head,.hash-head{justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;display:flex}
+    .info-card h3,.hash-head h3{font-size:16px;font-weight:800}.hash-head h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .req-list{gap:8px;font-size:13.5px;color:#cbd5e1}.info-card p{margin-bottom:10px}.info-card p:last-child{margin:0}
+    .smart-step{display:inline-block;padding:2px 7px;border-radius:6px;background:var(--w);border:1px solid var(--bd);color:var(--tx);font-weight:700;font-size:12.5px}
+    .hash-head a,footer a{color:#c4b5fd;text-decoration:none}.hash-head a{font-size:12.5px;font-weight:700;white-space:nowrap}
+    .hash-list{gap:10px}.hash-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) auto;align-items:center;gap:12px}
+    .hash-file{gap:8px;min-width:0;flex-wrap:wrap}.hash-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.hash-name{font-size:12.5px;font-weight:700;overflow-wrap:anywhere}.hash-size{font-size:11px;color:var(--mu);white-space:nowrap}
+    code{font-family:ui-monospace,monospace;font-size:.9em}
+    .hash-code{font-size:11.5px;color:#a7f3d0;background:rgba(16,185,129,.06);border:1px solid rgba(52,211,153,.16);padding:6px 9px;border-radius:8px;min-width:0;overflow-wrap:anywhere;word-break:break-all}
+    .copy-btn{padding:7px 12px;border-radius:8px;font-size:12px;white-space:nowrap}.copy-btn.copied{background:rgba(16,185,129,.2);border-color:rgba(52,211,153,.6);color:var(--g1)}
+    .hash-cmd{margin-top:12px;overflow-wrap:anywhere}
+    .hash-cmd code,.req-list code{color:#cbd5e1;background:var(--dk);padding:1px 6px;border-radius:5px;border:1px solid var(--bd)}
+    .faq-section{max-width:840px;margin:0 auto 44px}.faq-section h2{text-align:center;margin-bottom:20px}
+    details{border-radius:12px;padding:14px 18px;margin-bottom:10px}details[open]{border-color:var(--bh)}summary{font-weight:700;cursor:pointer}details p{margin-top:9px}
+    details p a{color:#c4b5fd;text-decoration:none;border-bottom:1px dashed rgba(196,181,253,.45)}
+    footer{text-align:center;color:var(--mu);font-size:12.5px;padding-top:24px;border-top:1px solid var(--bd);gap:10px}.footer-links{gap:8px 18px}.footer-links a{color:#cbd5e1;font-weight:600}.footer-links a:hover{color:#c4b5fd}
+    @media(max-width:860px){.products{grid-template-columns:1fr}.hash-row{grid-template-columns:1fr;gap:8px}.copy-btn{justify-self:start}}
+    @media(max-width:760px){.req-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.wrap{padding:14px 16px 52px}nav{position:static;margin-bottom:34px;padding:12px 14px}.p-card,.info-card,.hash-card,.pv-body{padding:18px}.pv-line{grid-template-columns:1fr;gap:4px}}
+    @media(max-width:420px){.p-actions{grid-template-columns:1fr}.nav-right{width:100%;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand">
+        <div class="brand-icons">
+          <img src="../icons/voxscribe.png" width="26" height="26" alt="VoxScribe AI" />
+          <img src="../icons/fluxconvert.png" width="26" height="26" alt="FluxConvert Studio" />
+        </div>
+        <span id="navBrand">OrhanLabs Studio</span>
+      </a>
+      <div class="nav-right">
+        <a href="#products" class="btn outline sm" data-i18n="navApps">Apps</a>
+        <a href="#preview" class="btn outline sm" data-i18n="navPv">Preview</a>
+        <a href="#requirements" class="btn outline sm" data-i18n="navReqs">System</a>
+        <a href="#faq" class="btn outline sm" data-i18n="navFaq">FAQ</a>
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">🇹🇷 TR</button>
+      </div>
+    </nav>
+
+    <section id="top" class="hero">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n-html="heroTitle">100% Offline AI Transcription &amp; <span class="grad">Media Conversion Apps</span></h1>
+      <p class="lead" data-i18n="heroLead"></p>
+      <div class="trust-row">
+        <span data-i18n="trust1"></span><span data-i18n="trust2"></span><span data-i18n="trust3"></span><span data-i18n="trust4"></span>
+      </div>
+      <div class="cta-row">
+        <a href="#products" class="btn primary" data-i18n="heroCta1">Explore Apps</a>
+        <a href="#requirements" class="btn outline" data-i18n="heroCta2">Free Trial ZIPs</a>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <article class="p-card vx">
+        <div class="p-head">
+          <img src="../icons/voxscribe.png" width="58" height="58" alt="VoxScribe AI" />
+          <div class="p-title-wrap"><div class="p-title-row"><h2>VoxScribe AI Pro</h2><span class="meta-pill" id="metaVx"></span></div><span class="p-sub" data-i18n="vxSub"></span></div>
+        </div>
+        <p class="p-desc" data-i18n="vxDesc"></p>
+        <ul class="p-list"><li data-i18n="vxF1"></li><li data-i18n="vxF2"></li><li data-i18n="vxF3"></li><li data-i18n="vxF4"></li></ul>
+        <div class="p-price-row"><span class="p-price" id="priceVx"></span><span class="p-once" data-i18n="lifetimeOnce"></span></div>
+        <div class="p-actions"><a id="trialVxBtn" href="#requirements" class="btn outline sm" data-i18n="freeTrial"></a><a id="buyVxBtn" href="#products" class="btn primary sm" data-i18n="buyPro"></a></div>
+      </article>
+      <article class="p-card fx">
+        <div class="p-head">
+          <img src="../icons/fluxconvert.png" width="58" height="58" alt="FluxConvert Studio" />
+          <div class="p-title-wrap"><div class="p-title-row"><h2>FluxConvert Studio Pro</h2><span class="meta-pill" id="metaFx"></span></div><span class="p-sub" data-i18n="fxSub"></span></div>
+        </div>
+        <p class="p-desc" data-i18n="fxDesc"></p>
+        <ul class="p-list"><li data-i18n="fxF1"></li><li data-i18n="fxF2"></li><li data-i18n="fxF3"></li><li data-i18n="fxF4"></li></ul>
+        <div class="p-price-row"><span class="p-price" id="priceFx"></span><span class="p-once" data-i18n="lifetimeOnce"></span></div>
+        <div class="p-actions"><a id="trialFxBtn" href="#requirements" class="btn outline sm" data-i18n="freeTrial"></a><a id="buyFxBtn" href="#products" class="btn warm sm" data-i18n="buyPro"></a></div>
+      </article>
+    </section>
+
+    <section id="preview" class="pv-section">
+      <div class="section-head"><h2 data-i18n="pvTitle"></h2><p data-i18n="pvLead"></p></div>
+      <div class="pv-tabs" role="tablist">
+        <button class="pv-tab" type="button" role="tab" data-pv="vx" aria-selected="true">VoxScribe AI v1.1</button>
+        <button class="pv-tab" type="button" role="tab" data-pv="fx" aria-selected="false">FluxConvert Studio v1.1</button>
+      </div>
+      <div class="pv-shell">
+        <div class="pv-panel" data-pv-panel="vx" role="tabpanel">
+          <div class="win-bar"><div class="win-dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>VoxScribe AI v1.1</span></div><span class="meta-pill vi-pill">VXS-... Pro</span></div>
+          <div class="pv-body">
+            <div class="pv-chips"><span class="chip vi-pill">faster-whisper</span><span class="chip" data-i18n="pvVxLang"></span><span class="chip">CUDA / CPU</span></div>
+            <div class="pv-box" style="display:flex;flex-direction:column;gap:8px">
+              <div class="pv-line"><span class="pv-ts">00:00.8</span><span data-i18n="pvVxL1"></span></div>
+              <div class="pv-line"><span class="pv-ts">00:04.2</span><span data-i18n="pvVxL2"></span></div>
+              <div class="pv-line"><span class="pv-ts">00:08.9</span><span data-i18n="pvVxL3"></span></div>
+            </div>
+            <div class="pv-chips"><span class="chip vi-pill">Burned-in MP4</span><span class="chip">.SRT / .VTT / .TXT</span><span class="chip">9:16 Reels Captions</span></div>
+          </div>
+        </div>
+        <div class="pv-panel" data-pv-panel="fx" role="tabpanel" hidden>
+          <div class="win-bar"><div class="win-dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span>FluxConvert Studio v1.1</span></div><span class="meta-pill co-pill">FLX-... Pro</span></div>
+          <div class="pv-body">
+            <div class="pv-box" style="display:flex;flex-direction:column;gap:9px">
+              <div class="pv-row"><code>demo_16x9.mp4</code><span class="chip co-pill">16:9 → 9:16 Blur Reels</span></div>
+              <div class="pv-row"><code>podcast_ep12.wav</code><span class="chip">-14 LUFS Loudness</span></div>
+              <div class="pv-row"><code>IMG_2041.HEIC</code><span class="chip">HEIC → WebP / JPG</span></div>
+              <div class="pv-track"><div class="pv-fill" style="left:0;width:82%;background:linear-gradient(90deg,#f97316,#38bdf8)"></div></div>
+            </div>
+            <div class="pv-chips"><span class="chip co-pill">PDF Merge</span><span class="chip">WhatsApp / Discord</span><span class="chip" data-i18n="pvFxLocal"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="req-section">
+      <div class="section-head"><h2 data-i18n="reqTitle"></h2><p data-i18n="reqLead"></p></div>
+      <div class="req-grid">
+        <article class="info-card">
+          <div class="info-card-head"><h3 data-i18n="sysTitle"></h3><span class="meta-pill">Windows x64</span></div>
+          <ul class="req-list"><li data-i18n-html="sysR1"></li><li data-i18n-html="sysR2"></li><li data-i18n-html="sysR3"></li><li data-i18n-html="sysR4"></li></ul>
+        </article>
+        <article class="info-card">
+          <div class="info-card-head"><h3 data-i18n="smartTitle"></h3><span class="warn-pill" data-i18n="smartBadge"></span></div>
+          <p data-i18n-html="smartP1"></p><p class="muted-note" data-i18n="smartP2"></p>
+        </article>
+      </div>
+      <div class="hash-card">
+        <div class="hash-head">
+          <div><h3><span data-i18n="hashTitle"></span><span class="meta-pill" id="releaseTagBadge">v1.1.0</span></h3><p data-i18n="hashSub"></p></div>
+          <a id="releaseNotesLink" href="#requirements" data-i18n="hashReleaseLink"></a>
+        </div>
+        <div id="hashList" class="hash-list"></div>
+        <p class="hash-cmd" data-i18n-html="hashCmdHint"></p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <h2 data-i18n="faqTitle"></h2>
+      <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+      <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+      <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+      <details><summary data-i18n="q4"></summary><p data-i18n-html="a4"></p></details>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="./" data-i18n="footerStore">Home</a>
+        <a href="refund.html" data-i18n="footerRefund">Refund Policy</a>
+        <a href="terms.html" data-i18n="footerTerms">Terms of Use</a>
+        <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      </div>
+      <p>© 2026–2027 <span id="footerBrand">OrhanLabs Studio</span> · <span data-i18n="support">Support:</span> <a id="supportLink" href="#faq"></a></p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const I18N = {
+      en: {
+        pageTitle: "{BRAND} — Offline AI Transcription & Media Conversion for Windows",
+        metaDesc: "100% offline AI speech-to-text transcription and universal media/image/PDF conversion desktop apps for Windows. One-time lifetime licenses, zero cloud uploads.",
+        navApps: "Apps", navPv: "Preview", navReqs: "System", navFaq: "FAQ",
+        eyebrow: "100% Local Processing • No Subscriptions • Lifetime License",
+        heroTitle: '100% Offline AI Transcription &amp; <span class="grad">Media Conversion Apps</span>',
+        heroLead: "Transcribe audio with local AI, burn dynamic subtitles, compress videos, reframe 9:16 Reels, normalize loudness to -14 LUFS, convert HEIC images, and merge PDFs right on your Windows PC.",
+        trust1: "Zero Cloud Uploads", trust2: "14-Day Full Refund", trust3: "Instant License Key", trust4: "Windows 10/11 Portable",
+        heroCta1: "Explore Apps", heroCta2: "Free Trial ZIPs",
+        vxSub: "Offline AI Subtitle & Transcription Studio",
+        vxDesc: "Transcribe meetings, podcasts, interviews, and short-form videos locally with faster-whisper AI. Zero cloud uploads, zero per-minute API costs.",
+        vxF1: "Local faster-whisper AI (90+ languages)", vxF2: "Editable timestamped subtitle timeline",
+        vxF3: ".SRT, 9:16 Reels .SRT, .VTT & .TXT export", vxF4: "FFmpeg burned-in MP4 subtitle export",
+        fxSub: "Universal Offline Media, Image & PDF Converter",
+        fxDesc: "Drag and drop local video, audio, iPhone HEIC photos, and PDF files to compress, reframe, normalize loudness, and convert batches offline.",
+        fxF1: "Smart compression for WhatsApp & Discord", fxF2: "16:9 → 9:16 blurred-fill Reels & Shorts framing",
+        fxF3: "Broadcast loudness leveling (-14 LUFS)", fxF4: "HEIC / WebP / PNG / JPG / ICO & PDF Merge",
+        lifetimeOnce: "One-Time • v1.x Updates Included", freeTrial: "Free Trial (ZIP)", buyPro: "Buy Pro License",
+        pvTitle: "Desktop Workflow Preview",
+        pvLead: "Inspect the local Windows workflows built into each application.",
+        pvVxLang: "TR & 90+ languages", pvVxL1: "faster-whisper transcribes your local audio file.", pvVxL2: "Edit timestamps and export .SRT / .VTT / .TXT.", pvVxL3: "Burn styled captions straight into MP4.",
+        pvFxLocal: "100% Offline Batch Queue",
+        reqTitle: "System Requirements & SHA-256",
+        reqLead: "Portable Windows 64-bit ZIP packages and official SHA-256 checksums.",
+        sysTitle: "System Requirements",
+        sysR1: "<strong>OS:</strong> Windows 10/11 (64-bit)",
+        sysR2: "<strong>Package:</strong> Portable <code>.zip</code> — extract and run",
+        sysR3: "<strong>VoxScribe AI:</strong> 8 GB+ RAM recommended; optional CUDA GPU",
+        sysR4: "<strong>Activation:</strong> Top-right <strong>License</strong>: Gumroad key or <code>VXS-</code> / <code>FLX-</code>",
+        smartTitle: "Windows SmartScreen", smartBadge: "First Launch",
+        smartP1: 'Unsigned indie builds may show: <span class="smart-step">More info → Run anyway</span>.',
+        smartP2: "Verify archive integrity with the official SHA-256 checksums below.",
+        hashTitle: "SHA-256 Checksums", hashSub: "Official GitHub Releases portable ZIP files.",
+        hashReleaseLink: "Release Notes ({TAG}) →",
+        hashCmdHint: "<code>Get-FileHash .\\file.zip -Algorithm SHA256</code> · <code>sha256sum -c SHA256SUMS.txt</code>",
+        copyBtn: "Copy", copiedBtn: "Copied ✓", copyAria: "Copy SHA-256",
+        faqTitle: "Frequently Asked Questions",
+        q1: "How does license activation work?",
+        a1: "Your license key is delivered instantly on screen and by email after checkout. Open the app, click top-right \"License\", and paste your email and key to unlock Pro permanently (verified once online and sealed for offline use).",
+        q2: "Are there any monthly fees or cloud API charges?",
+        a2: "No. Both applications run 100% locally on your Windows PC. Pay once for a lifetime license including all v1.x updates.",
+        q3: "Do my audio, video, image, or PDF files leave my PC?",
+        a3: "Never. Every file you process remains strictly on your local computer.",
+        q4: "What is your refund, terms, and privacy policy?",
+        a4: 'We offer a 14-day full refund via {EMAIL}. Read our <a href="refund.html">Refund Policy</a>, <a href="terms.html">Terms of Use</a>, and <a href="privacy.html">Privacy Policy</a>.',
+        support: "Support:", footerStore: "Home", footerRefund: "Refund Policy", footerTerms: "Terms of Use", footerPrivacy: "Privacy Policy",
+      },
+      tr: {
+        pageTitle: "{BRAND} — Çevrimdışı AI Altyazı ve Medya Dönüştürme Uygulamaları",
+        metaDesc: "Windows için %100 çevrimdışı çalışan yapay zeka deşifre ve medya/görsel/PDF dönüştürme uygulamaları. Tek seferlik ömür boyu lisans, sıfır bulut yüklemesi.",
+        navApps: "Uygulamalar", navPv: "Önizleme", navReqs: "Sistem", navFaq: "SSS",
+        eyebrow: "%100 Yerel İşleme • Abonelik Yok • Ömür Boyu Lisans",
+        heroTitle: 'Windows İçin %100 Çevrimdışı AI <span class="grad">Altyazı ve Dönüştürme Stüdyoları</span>',
+        heroLead: "Kendi ses ve video dosyalarınızı yerel AI ile deşifre edin, gömülü altyazı oluşturun, video sıkıştırın, 9:16 Reels'e uyarlayın, -14 LUFS ses dengeleyin, HEIC dönüştürün ve PDF birleştirin.",
+        trust1: "Sıfır Bulut Yüklemesi", trust2: "14 Gün Tam İade", trust3: "Anında Lisans Anahtarı", trust4: "Windows 10/11 Portable",
+        heroCta1: "Uygulamaları İncele", heroCta2: "Ücretsiz Deneme ZIP",
+        vxSub: "Çevrimdışı AI Altyazı & Deşifre Stüdyosu",
+        vxDesc: "Toplantı, podcast, röportaj ve kısa videolarınızı yerel faster-whisper AI ile internetsiz deşifre edin. Sıfır bulut yüklemesi, sıfır API ücreti.",
+        vxF1: "Yerel faster-whisper AI (TR ve 90+ dil)", vxF2: "Düzenlenebilir zaman damgalı altyazı editörü",
+        vxF3: ".SRT, 9:16 Reels .SRT, .VTT ve .TXT çıktı", vxF4: "FFmpeg gömülü altyazılı MP4 dışa aktarma",
+        fxSub: "Evrensel Çevrimdışı Medya, Görsel & PDF Dönüştürücü",
+        fxDesc: "Video, ses, iPhone HEIC fotoğraf ve PDF dosyalarınızı sürükle-bırak ile tamamen çevrimdışı sıkıştırın, boyutlandırın, ses dengeleyin ve dönüştürün.",
+        fxF1: "WhatsApp ve Discord için akıllı sıkıştırma", fxF2: "16:9 → 9:16 bulanık dolgulu Reels/Shorts kadrajı",
+        fxF3: "Yayın standardı ses dengeleme (-14 LUFS)", fxF4: "HEIC / WebP / PNG / JPG / ICO ve PDF Birleştirme",
+        lifetimeOnce: "Tek Seferlik • v1.x Güncellemeleri Dahil", freeTrial: "Ücretsiz Dene (ZIP)", buyPro: "Pro Lisans Al",
+        pvTitle: "Masaüstü İş Akışı Önizlemesi",
+        pvLead: "Her iki uygulamanın tamamen yerel Windows iş akışını inceleyin.",
+        pvVxLang: "TR & 90+ dil", pvVxL1: "faster-whisper yerel ses dosyanızı deşifre eder.", pvVxL2: "Zaman damgalarını düzenleyip .SRT / .VTT / .TXT üretin.", pvVxL3: "Gömülü altyazıyı tek tıkla MP4'e yazdırın.",
+        pvFxLocal: "%100 Çevrimdışı Toplu Kuyruk",
+        reqTitle: "Sistem Gereksinimleri & SHA-256",
+        reqLead: "Taşınabilir Windows 64-bit ZIP paketleri ve resmi SHA-256 özetleri.",
+        sysTitle: "Sistem Gereksinimleri",
+        sysR1: "<strong>OS:</strong> Windows 10/11 (64-bit)",
+        sysR2: "<strong>Paket:</strong> Taşınabilir <code>.zip</code> — çıkar ve çalıştır",
+        sysR3: "<strong>VoxScribe AI:</strong> 8 GB+ RAM önerilir; isteğe bağlı CUDA GPU",
+        sysR4: "<strong>Aktivasyon:</strong> Sağ üst <strong>Lisans</strong>: Gumroad anahtarı veya <code>VXS-</code> / <code>FLX-</code>",
+        smartTitle: "Windows SmartScreen", smartBadge: "İlk Açılış",
+        smartP1: 'EV imzası olmayan bağımsız derlemelerde şu uyarı çıkabilir: <span class="smart-step">Ek bilgi → Yine de çalıştır</span>.',
+        smartP2: "Aşağıdaki resmi SHA-256 özetleri ile dosya bütünlüğünü doğrulayabilirsiniz.",
+        hashTitle: "SHA-256 Doğrulama", hashSub: "Resmi GitHub Releases taşınabilir ZIP dosyaları.",
+        hashReleaseLink: "Sürüm Notları ({TAG}) →",
+        hashCmdHint: "<code>Get-FileHash .\\dosya.zip -Algorithm SHA256</code> · <code>sha256sum -c SHA256SUMS.txt</code>",
+        copyBtn: "Kopyala", copiedBtn: "Kopyalandı ✓", copyAria: "SHA-256 kopyala",
+        faqTitle: "Sıkça Sorulan Sorular",
+        q1: "Lisans aktivasyonu nasıl çalışır?",
+        a1: "Ödeme sonrası lisans anahtarınız sipariş ekranında ve e-posta ile anında teslim edilir. Uygulama sağ üstündeki \"Lisans\" butonundan e-posta ve anahtarınızı girerek Pro sürümü ömür boyu açabilirsiniz.",
+        q2: "Aylık abonelik veya bulut API ücreti var mı?",
+        a2: "Hayır. Her iki uygulama Windows bilgisayarınızda %100 yerel çalışır. Tek ödeme yapılır ve v1.x güncellemeleri dahildir.",
+        q3: "Ses, video, görsel veya PDF dosyalarım dışarı gönderiliyor mu?",
+        a3: "Asla. İşlediğiniz tüm dosyalar yalnızca kendi bilgisayarınızda kalır.",
+        q4: "İade, koşullar ve gizlilik politikanız nedir?",
+        a4: '{EMAIL} üzerinden 14 gün içinde tam iade sunulur. <a href="refund.html">İade Politikası</a>, <a href="terms.html">Kullanım Koşulları</a> ve <a href="privacy.html">Gizlilik Politikası</a> sayfalarını inceleyebilirsiniz.',
+        support: "Destek:", footerStore: "Ana Sayfa", footerRefund: "İade Politikası", footerTerms: "Kullanım Koşulları", footerPrivacy: "Gizlilik Politikası",
+      },
+    };
+    const cfg = window.STUDIO_CONFIG || {}, pr = cfg.prices || {}, ver = cfg.versions || {}, sz = cfg.sizes || {}, sh = cfg.sha256 || {};
+    const brand = cfg.brandName || "OrhanLabs Studio", email = cfg.supportEmail || "", tag = cfg.releaseTag || "v1.1.0";
+    const D = document, $ = (i) => D.getElementById(i), qa = (s) => D.querySelectorAll(s);
+    const tok = () => ({ BRAND: brand, EMAIL: email, TAG: tag });
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmt = (s) => { const m = tok(); return String(s).replace(/\{([A-Z_]+)\}/g, (_, k) => m[k] ?? ""); };
+    const fmtH = (s) => { const m = tok(); return String(s).replace(/\{([A-Z_]+)\}/g, (_, k) => k === "EMAIL" && email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : esc(m[k] ?? "")); };
+    const KEY = "orhanlabs_studio_lang";
+    let lang = (() => { try { const v = localStorage.getItem(KEY); if (v === "tr" || v === "en") return v; } catch (_) {} return (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en"; })();
+    const mk = (t, c, x) => { const e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+    function copyText(txt, btn) {
+      const done = () => { btn.classList.add("copied"); btn.textContent = I18N[lang].copiedBtn; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove("copied"); btn.textContent = I18N[lang].copyBtn; }, 1800); };
+      const fb = () => { try { const ta = mk("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-9999px;opacity:0"; D.body.appendChild(ta); ta.select(); D.execCommand("copy"); ta.remove(); done(); } catch (_) {} };
+      navigator.clipboard?.writeText ? navigator.clipboard.writeText(txt).then(done).catch(fb) : fb();
+    }
+    function renderChecksums() {
+      const host = $("hashList"); host.innerHTML = "";
+      [["voxscribe", "#8b5cf6"], ["fluxconvert", "#f97316"]].forEach(([k, col]) => {
+        if (!sh[k]) return;
+        const row = mk("div", "hash-row"), f = mk("div", "hash-file"), d = mk("span", "hash-dot"); d.style.background = col;
+        f.append(d, mk("span", "hash-name", (cfg.freeDownloadUrls?.[k] || "").split("/").pop() || k + ".zip"), mk("span", "hash-size", sz[k] || ""));
+        const b = mk("button", "copy-btn", I18N[lang].copyBtn); b.type = "button"; b.setAttribute("aria-label", I18N[lang].copyAria);
+        b.addEventListener("click", () => copyText(sh[k], b));
+        row.append(f, mk("code", "hash-code", sh[k]), b); host.appendChild(row);
+      });
+    }
+    function applyConfig() {
+      $("navBrand").textContent = $("footerBrand").textContent = brand;
+      if (email) { const sl = $("supportLink"); sl.textContent = email; sl.href = "mailto:" + email; }
+      $("priceVx").textContent = pr.voxscribe || ""; $("priceFx").textContent = pr.fluxconvert || "";
+      $("metaVx").textContent = `${ver.voxscribe || ""} • ${sz.voxscribe || ""}`;
+      $("metaFx").textContent = `${ver.fluxconvert || ""} • ${sz.fluxconvert || ""}`;
+      $("releaseTagBadge").textContent = tag;
+      const dl = cfg.freeDownloadUrls?.voxscribe || "", rl = $("releaseNotesLink");
+      rl.href = (dl.includes("/releases/download/") ? dl.split("/releases/download/")[0] : "https://github.com/Orhany23/creator-suite") + "/releases/tag/" + tag;
+      rl.target = "_blank"; rl.rel = "noopener noreferrer";
+      [["buyVxBtn", cfg.checkoutUrls?.voxscribe29], ["buyFxBtn", cfg.checkoutUrls?.fluxconvert19], ["trialVxBtn", cfg.freeDownloadUrls?.voxscribe], ["trialFxBtn", cfg.freeDownloadUrls?.fluxconvert]].forEach(([id, u]) => {
+        const el = $(id); if (!el || !u) return; el.href = u;
+        if (u.startsWith("http")) { el.target = "_blank"; el.rel = "noopener noreferrer"; }
+      });
+    }
+    function applyLang() {
+      const d = I18N[lang]; D.documentElement.lang = lang; D.title = fmt(d.pageTitle);
+      $("metaDesc")?.setAttribute("content", fmt(d.metaDesc));
+      qa("[data-i18n]").forEach((el) => { const v = d[el.dataset.i18n]; if (v !== undefined) el.textContent = fmt(v); });
+      qa("[data-i18n-html]").forEach((el) => { const v = d[el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = fmtH(v); });
+      $("langBtn").textContent = lang === "en" ? "🇹🇷 TR" : "🇬🇧 EN";
+      qa("#hashList .copy-btn").forEach((b) => { b.textContent = b.classList.contains("copied") ? d.copiedBtn : d.copyBtn; b.setAttribute("aria-label", d.copyAria); });
+    }
+    D.addEventListener("click", (e) => {
+      const pv = e.target.closest("[data-pv]");
+      if (pv) {
+        qa("[data-pv]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pv === pv.dataset.pv)));
+        qa("[data-pv-panel]").forEach((p) => { p.hidden = p.dataset.pvPanel !== pv.dataset.pv; });
+      }
+    });
+    $("langBtn").addEventListener("click", () => { lang = lang === "en" ? "tr" : "en"; try { localStorage.setItem(KEY, lang); } catch (_) {} applyLang(); });
+    applyConfig(); renderChecksums(); applyLang();
+  </script>
+</body>
+</html>

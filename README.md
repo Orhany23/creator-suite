@@ -2,9 +2,9 @@
 
 Three 100% local-processing desktop studios for Windows:
 
-- **ClipVault Studio Pro ($29)** — `v2.0` — Clip your own media sources, direct streams, and royalty-free/authorized footage into editor-ready H.264 MP4s (no DRM/paywall bypass)
-- **VoxScribe AI Pro ($29)** — `v1.0` — Offline AI Transcription & Dynamic Subtitle Studio
-- **FluxConvert Studio Pro ($19)** — `v1.0` — Universal Offline Media, Image & PDF Converter
+- **ClipVault Studio Pro ($29)** — `v2.1` — Clip your own media sources, direct streams, and royalty-free/authorized footage into editor-ready H.264 MP4s (no DRM/paywall bypass)
+- **VoxScribe AI Pro ($29)** — `v1.1` — Offline AI Transcription & Dynamic Subtitle Studio
+- **FluxConvert Studio Pro ($19)** — `v1.1` — Universal Offline Media, Image & PDF Converter
 - **All-Access Creator Suite Bundle ($49)** — All 3 Lifetime Pro Licenses (Regular `$77`, Save `$28`)
 
 Live storefront: https://orhany23.github.io/creator-suite/
@@ -47,9 +47,9 @@ scoop install orhanlabs/clipvault-studio orhanlabs/voxscribe-ai orhanlabs/fluxco
 ## Windows SmartScreen & License Activation
 
 - **SmartScreen notice:** Because standalone indie builds are not EV code-signed, Windows SmartScreen may show a warning on first launch. Click **More info → Run anyway** (TR: **Ek bilgi → Yine de çalıştır**). You can verify archive integrity with the SHA-256 digests above.
-- **License activation:** After purchase, paste your **Gumroad license key** (`XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX` — works for both single-app and `$49` Bundle purchases) or your **Polar key** (`CVP-...`, `VXS-...`, or `FLX-...`) via the top-right **License** button with your email. Verified once online and sealed for offline startup.
+- **License activation:** After purchase, paste your **Gumroad license key** (`XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX` — works for both single-app and `$49` Bundle purchases) or your **OrhanLabs Pro key** (`CVP-...`, `VXS-...`, or `FLX-...`) via the top-right **License** button with your email. Verified once online and sealed for offline startup.
 - **Authorized use:** ClipVault Studio is for your own media sources, direct streams, and royalty-free/authorized footage only (no DRM/paywall bypass).
-- **Updates & Billing:** Checkout, receipts, and global taxes are handled by **Gumroad** and **Polar.sh** (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
+- **Updates & Billing:** Checkout, receipts, and global taxes are handled by **Gumroad** (Merchant of Record). Lifetime single-payment licenses include `v1.x / v2.x` updates with zero recurring fees.
 
 ## Live Storefronts & Distribution Channels
 
@@ -65,7 +65,13 @@ scoop install orhanlabs/clipvault-studio orhanlabs/voxscribe-ai orhanlabs/fluxco
 - **Microsoft WinGet (Pending PR Review):**
   - `OrhanLabs.VoxScribeAI` (`1.0.0`): https://github.com/microsoft/winget-pkgs/pull/518698
   - `OrhanLabs.FluxConvertStudio` (`1.0.0`): https://github.com/microsoft/winget-pkgs/pull/518699
-- **Polar.sh:** Checkout links preserved in `config.js` under `marketplaceUrls.polar` (account review pending).
+
+## MoR-Compliant Productivity Storefront (`studio/`)
+
+For strict Merchant-of-Record and app store reviews (Lemon Squeezy, Paddle, AppSumo Marketplace, Microsoft Store), **OrhanLabs Studio** provides an isolated 2-app storefront featuring only **VoxScribe AI Pro (`$29`)** and **FluxConvert Studio Pro (`$19`)** with its own standalone legal pages:
+
+- **Storefront:** https://orhany23.github.io/creator-suite/studio/ (also redirected from `/studio.html`)
+- **Policies:** [`studio/refund.html`](https://orhany23.github.io/creator-suite/studio/refund.html) · [`studio/terms.html`](https://orhany23.github.io/creator-suite/studio/terms.html) · [`studio/privacy.html`](https://orhany23.github.io/creator-suite/studio/privacy.html)
 
 ## Storefront Metadata, Policies & Distribution
 
