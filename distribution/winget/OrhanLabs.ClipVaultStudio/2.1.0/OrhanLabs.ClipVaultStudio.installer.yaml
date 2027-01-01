@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: OrhanLabs.ClipVaultStudio
 PackageVersion: 2.1.0
 InstallerLocale: en-US
@@ -13,4 +13,4 @@ Installers:
     InstallerUrl: https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/ClipVault_Studio_Windows_v2.1.zip
     InstallerSha256: 49C9767A3CA0F1954DC07D4A057B254C21053DDFF50F641800703D06E431DC10
 ManifestType: installer
-ManifestVersion: 1.9.0
+ManifestVersion: 1.28.0

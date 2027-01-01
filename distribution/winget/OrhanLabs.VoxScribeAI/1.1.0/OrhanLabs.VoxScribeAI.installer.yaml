@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 PackageIdentifier: OrhanLabs.VoxScribeAI
 PackageVersion: 1.1.0
 InstallerLocale: en-US
@@ -13,4 +13,4 @@ Installers:
     InstallerUrl: https://github.com/Orhany23/creator-suite/releases/download/v1.1.0/VoxScribe_AI_Windows_v1.1.zip
     InstallerSha256: 79CB55D81BACCB899AD5612510C0CEBB10FA00ABE4B8CB31001AF092F97FEABD
 ManifestType: installer
-ManifestVersion: 1.9.0
+ManifestVersion: 1.28.0
